@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/article_length.py:*)",
+      "Bash(date:*)",
+      "Bash(ls:*)",
+      "Read(//Users/wessam/src/Study/**)",
+      "Write(//Users/wessam/src/Study/summaries/**)",
+      "Write(//Users/wessam/src/Study/inputs/articles/_cache/**)",
+      "WebFetch"
+    ]
+  }
+}
