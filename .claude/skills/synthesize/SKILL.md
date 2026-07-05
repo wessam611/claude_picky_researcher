@@ -27,6 +27,9 @@ the user before proceeding.
 4. End with:
    - **Remaining gaps** — merged requirements still uncovered by every run, as a prioritized
      "what to read next" list with suggested search terms;
-   - **One-page cram sheet** — the ~15 most exam-critical points in order of importance.
+   - **One-page cram sheet** — the ~15 most exam-critical points in order of importance, opening
+     with a Mermaid `mindmap` of the whole topic (merged requirements as branches).
+   Reuse figures already downloaded into the source runs' `assets/` dirs where they help — copy
+   them into the synthesis run's own `assets/` so it stays self-contained.
 5. Save to `summaries/<YYYY-MM-DD_HHMM>_synthesis_<topic-slug>/master.md` (plus `cram.md` for the
    cram sheet) unless `--out` is given — the user's path always wins. Report paths and the top gaps.

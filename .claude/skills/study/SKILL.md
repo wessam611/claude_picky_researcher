@@ -22,7 +22,7 @@ python3 tools/article_length.py <path-or-url> [--save-to inputs/articles/_cache/
 ```
 
 - Always use `--save-to` for URLs (pick a short slug from the URL). Miners then read the cached file.
-- Record `tier`, `effort`, and `chunking` from the JSON output per article.
+- Record `tier`, `effort`, `chunking`, and the `images` list from the JSON output per article.
 - PDF inputs return an estimated word count — pass the original PDF path to the miner.
 - If a URL fetch fails (paywall, JS-rendered page), tell the user and ask for a saved copy; don't
   silently skip the article.
@@ -41,6 +41,8 @@ Each miner prompt must contain:
   for citation purposes;
 - the full numbered requirement list from Step 2;
 - the effort level from Step 1, stated explicitly ("Effort: high — deep read…");
+- the article's `images` list from Step 1 (if any), so the miner can flag relevant figures and
+  diagram opportunities;
 - for `xlong` articles: the chunk assignment from the tool's chunking advice (one miner per chunk;
   merge the chunk extractions yourself afterwards).
 
@@ -49,10 +51,22 @@ Each miner prompt must contain:
 Create the run directory: `summaries/<YYYY-MM-DD_HHMM>_<topic-slug>/` (use `date +%Y-%m-%d_%H%M`),
 or the user's `--out` path.
 
+All output files are Markdown. Before writing summaries, handle visuals:
+
+- **Article figures**: collect the miners' "Relevant figures" lists and download them in one call
+  per run: `python3 tools/save_images.py --dir <run-dir>/assets <url>...`. Embed each at the point
+  in the summary where its requirement is discussed:
+  `![what it shows](assets/img-NN-….ext)` + `*Figure: <caption> — source: <article>*`.
+  If a download errored, embed the original URL instead. Skip figures no miner flagged.
+- **Mermaid diagrams**: use the miners' "Diagram opportunities" sections (plus your own judgment
+  per the CLAUDE.md rules) to draw flowcharts/sequence diagrams/mindmaps/timelines using the
+  article's own terminology.
+
 Write:
 1. `NN_<article-slug>.md` per article — organized **by requirement** (one section per Rn the
-   article covers), each point with its `[loc: …]` citation, then Bonus finds and Source quality
-   notes. Header: title, source path/URL, date, tier/effort used.
+   article covers), each point with its `[loc: …]` citation, with embedded figures and Mermaid
+   diagrams where they aid understanding, then Bonus finds and Source quality notes.
+   Header: title, source path/URL, date, tier/effort used.
 2. `coverage.md` — matrix of requirements × articles with Full / Partial / — cells, then a
    **Gaps** section listing requirements no article covered, and a **Best source per requirement** line.
 3. `synthesis.md` (only if 2+ articles) — where sources agree, where they contradict (quote both

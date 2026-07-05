@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(python3 tools/article_length.py:*)",
+      "Bash(python3 tools/save_images.py:*)",
       "Bash(date:*)",
       "Bash(ls:*)",
       "Read(//Users/wessam/src/Study/**)",

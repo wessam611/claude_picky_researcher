@@ -35,15 +35,18 @@ you ──▶ orchestrator (CLAUDE.md)
 | `.claude/skills/quiz/` | `/quiz` — exam-style self-test + answer key from a run |
 | `.claude/skills/flashcards/` | `/flashcards` — markdown + Anki-importable TSV cards |
 | `.claude/skills/synthesize/` | `/synthesize` — master sheet across multiple runs |
-| `tools/article_length.py` | Length/complexity → effort tier; fetches & caches URLs (stdlib only) |
+| `tools/article_length.py` | Length/complexity → effort tier; fetches & caches URLs, extracts figure list (stdlib only) |
+| `tools/save_images.py` | Downloads flagged article figures into a run's `assets/` dir |
 | `inputs/requirements/` | Your question/topic documents (see the example file) |
 | `inputs/articles/` | Local articles; `_cache/` holds extracted text from URLs |
 | `summaries/` | Timestamped output runs |
 
 ## Skills
 
-- **`/study <requirements> <articles...> [--out dir]`** — summaries organized by requirement,
-  with citations, a coverage matrix (what got answered, what didn't), and cross-article synthesis.
+- **`/study <requirements> <articles...> [--out dir]`** — Markdown summaries organized by
+  requirement, with citations, Mermaid diagrams where structure helps, the article's own figures
+  (downloaded into the run's `assets/` for offline use), a coverage matrix (what got answered,
+  what didn't), and cross-article synthesis.
 - **`/quiz [run-dir] [--n 15] [--hard]`** — questions grounded only in what was actually covered;
   answer key cites the passage to reread on a miss.
 - **`/flashcards [run-dir]`** — atomic cards; `flashcards.tsv` imports straight into Anki.

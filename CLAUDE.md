@@ -72,12 +72,34 @@ Pass the effort level verbatim in the miner's prompt — the miner adapts its de
 
 ## Style rules for summaries
 
+- **Every output file is Markdown (`.md`)** — no HTML, docx, or plain-text outputs.
 - Every extracted claim carries a citation: section heading or quote fragment so the user can find
   it in the source. For URLs, include the URL in the file header.
 - Distinguish clearly between **what the article says** and **your own connective commentary**
   (prefix commentary with `> Note:`).
 - Prefer bullet density over prose fluff; these are study notes, not essays.
 - Define every technical term the first time it appears in a summary (one-line definition).
+
+## Diagrams & images
+
+- Add a **Mermaid diagram** (```` ```mermaid ```` block) whenever structure explains faster than
+  prose — diagram what the article describes; never invent structure it doesn't claim:
+  - `flowchart` — processes, pipelines, causal chains, decision logic
+  - `sequenceDiagram` — interactions between components over time
+  - `mindmap` — concept hierarchies, topic overviews (good in `synthesis.md` / cram sheets)
+  - `timeline` — historical development
+  1-3 diagrams per summary is typical; zero is fine for short factual pieces.
+- **Reuse the article's own figures.** For HTML sources, `article_length.py` returns an `images`
+  list (url, alt, caption). Pass that list to the article-miner; it flags which figures are
+  relevant to which requirement. Then download only the flagged ones:
+  ```
+  python3 tools/save_images.py --dir <run-dir>/assets <url>...
+  ```
+  and embed with relative paths so the summary works offline:
+  `![<what it shows>](assets/img-01-attention.png)` followed by
+  `*Figure: <caption> — source: <article title/URL>*`.
+  If a download fails, embed the original image URL directly instead. Never embed images that the
+  miner didn't flag as relevant — decoration slows studying down.
 
 ## Follow-up skills
 
